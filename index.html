@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SalesTrack</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Cabecera -->
+    <header>
+        <h1>SalesTrack</h1>
+        <p id="subtitulo" data-i18n="subtitulo">
+            Sales and Financial Management
+        </p>
+
+        <div class="selector-idioma">
+            <label for="idioma" data-i18n="idioma">Language:</label>
+            <select id="idioma">
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="de">Deutsch</option>
+                <option value="ja">日本語</option>
+            </select>
+        </div>
+
+        <div class="selector-moneda">
+            <label for="moneda" data-i18n="moneda">Currency:</label>
+            <select id="moneda">
+                <option value="MXN">MXN - Mexican Peso</option>
+                <option value="USD">USD - US Dollar</option>
+                <option value="EUR">EUR - Euro</option>
+            </select>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Panel principal -->
+        <h2 data-i18n="panel">Dashboard</h2>
+        <p data-i18n="bienvenida">
+            Welcome to your sales manager.
+        </p>
+
+        <div class="resumen">
+
+            <article>
+                <h3 data-i18n="ingresos">Revenue</h3>
+                <p id="ingresos">$0.00</p>
+            </article>
+
+            <article>
+                <h3 data-i18n="gastos">Expenses</h3>
+                <p id="gastos">$0.00</p>
+            </article>
+
+            <article>
+                <h3 data-i18n="ganancias">Profit</h3>
+                <p id="ganancias">$0.00</p>
+            </article>
+
+        </div>
+
+        <!-- Formulario para registrar ventas -->
+        <section class="formulario-ventas">
+
+            <div class="titulo-formulario">
+                <h2 data-i18n="registrarTitulo">Register a new sale</h2>
+                <p data-i18n="registrarDescripcion">
+                    Complete the information to calculate your sale profitability.
+                </p>
+            </div>
+
+            <form id="formularioVenta">
+
+                <div class="grupo-campos">
+                    <h3 data-i18n="informacionProducto">
+                        Product information
+                    </h3>
+
+                    <div class="campo campo-completo">
+                        <label for="producto" data-i18n="nombreProducto">
+                            Product name
+                        </label>
+                        <input
+                            type="text"
+                            id="producto"
+                            placeholder="Ex. Xiaomi 14T Pro"
+                            data-i18n-placeholder="productoPlaceholder"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="fechaCompra" data-i18n="fechaCompra">
+                            Purchase date (optional)
+                        </label>
+                        <input type="date" id="fechaCompra">
+                    </div>
+
+                    <div class="campo">
+                        <label for="fechaVenta" data-i18n="fechaVenta">
+                            Sale date (optional)
+                        </label>
+                        <input type="date" id="fechaVenta">
+                    </div>
+                </div>
+
+                <div class="grupo-campos">
+                    <h3 data-i18n="informacionEconomica">
+                        Financial information
+                    </h3>
+
+                    <div class="campo">
+                        <label for="compra">
+                            <span data-i18n="precioCompra">Purchase price</span>
+                            (<span class="etiqueta-moneda">MXN</span>)
+                        </label>
+                        <input
+                            type="number"
+                            id="compra"
+                            placeholder="0.00"
+                            min="0"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="venta">
+                            <span data-i18n="precioVenta">Sale price</span>
+                            (<span class="etiqueta-moneda">MXN</span>)
+                        </label>
+                        <input
+                            type="number"
+                            id="venta"
+                            placeholder="0.00"
+                            min="0"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="comisiones">
+                            <span data-i18n="comisiones">Commissions</span>
+                            (<span class="etiqueta-moneda">MXN</span>)
+                        </label>
+                        <input
+                            type="number"
+                            id="comisiones"
+                            placeholder="0.00"
+                            min="0"
+                            step="0.01"
+                            value="0"
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="envio">
+                            <span data-i18n="envio">Shipping cost</span>
+                            (<span class="etiqueta-moneda">MXN</span>)
+                        </label>
+                        <input
+                            type="number"
+                            id="envio"
+                            placeholder="0.00"
+                            min="0"
+                            step="0.01"
+                            value="0"
+                        >
+                    </div>
+                </div>
+
+                <button type="submit" data-i18n="registrarBoton">
+                    Register sale
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Formulario para editar ventas -->
+        <section class="formulario-edicion" id="seccionEdicion" hidden>
+
+            <h2 data-i18n="editarTitulo">Edit sale</h2>
+
+            <form id="formularioEdicion">
+
+                <label for="editProducto" data-i18n="nombreProducto">
+                    Product name
+                </label>
+                <input type="text" id="editProducto" required>
+
+                <label for="editFechaCompra" data-i18n="fechaCompra">
+                    Purchase date (optional)
+                </label>
+                <input type="date" id="editFechaCompra">
+
+                <label for="editFechaVenta" data-i18n="fechaVenta">
+                    Sale date (optional)
+                </label>
+                <input type="date" id="editFechaVenta">
+
+                <label for="editCompra">
+                    <span data-i18n="precioCompra">Purchase price</span>
+                    (<span class="etiqueta-moneda">MXN</span>)
+                </label>
+                <input type="number" id="editCompra" min="0" step="0.01" required>
+
+                <label for="editVenta">
+                    <span data-i18n="precioVenta">Sale price</span>
+                    (<span class="etiqueta-moneda">MXN</span>)
+                </label>
+                <input type="number" id="editVenta" min="0" step="0.01" required>
+
+                <label for="editComisiones">
+                    <span data-i18n="comisiones">Commissions</span>
+                    (<span class="etiqueta-moneda">MXN</span>)
+                </label>
+                <input type="number" id="editComisiones" min="0" step="0.01" required>
+
+                <label for="editEnvio">
+                    <span data-i18n="envio">Shipping cost</span>
+                    (<span class="etiqueta-moneda">MXN</span>)
+                </label>
+                <input type="number" id="editEnvio" min="0" step="0.01" required>
+
+                <button type="submit" data-i18n="guardarCambios">
+                    Save changes
+                </button>
+
+                <button type="button" id="cancelarEdicion" data-i18n="cancelar">
+                    Cancel
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Historial de ventas -->
+        <section class="historial-ventas">
+
+            <h2 data-i18n="historialTitulo">Sales history</h2>
+
+            <input
+                type="text"
+                id="busquedaVenta"
+                placeholder="Search product..."
+                data-i18n-placeholder="buscarPlaceholder"
+            >
+
+            <div class="tabla-contenedor">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th data-i18n="producto">Product</th>
+                            <th data-i18n="fechaCompraCorta">Purchase date</th>
+                            <th data-i18n="fechaVentaCorta">Sale date</th>
+                            <th data-i18n="diasVender">Days to sell</th>
+                            <th data-i18n="compra">Purchase</th>
+                            <th data-i18n="venta">Sale</th>
+                            <th data-i18n="comisiones">Commissions</th>
+                            <th data-i18n="envio">Shipping</th>
+                            <th data-i18n="ganancia">Profit</th>
+                            <th data-i18n="acciones">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaVentas">
+                        <!-- Registered sales appear here -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- JavaScript -->
+    <script src="app.js"></script>
+
+</body>
+</html>

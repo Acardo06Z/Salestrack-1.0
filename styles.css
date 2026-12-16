@@ -1,0 +1,383 @@
+
+/* Diseño general */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f3f5f9;
+    color: #202938;
+    margin: 0;
+    padding: 0;
+}
+
+/* Cabecera */
+header {
+    background-color: #17243a;
+    color: rgba(255, 255, 255, 0.865);
+    padding: 25px;
+    text-align: center;
+}
+
+/* Contenido principal */
+main {
+    padding: 30px;
+}
+
+/* Título */
+h2 {
+    color: #17243a;
+}
+
+/* Texto */
+p {
+    font-size: 16px;
+}
+
+/* Formulario de ventas */
+.formulario-ventas {
+    background-color: white;
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 10px;
+    max-width: 600px;
+}
+
+.formulario-ventas h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+#formularioVenta {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#formularioVenta label {
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+#formularioVenta input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+#formularioVenta button {
+    background-color: #17243a;
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+#formularioVenta button:hover {
+    background-color: #263b5c;
+}
+
+/* Historial de ventas */
+.historial-ventas {
+    background-color: white;
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 10px; 
+}
+
+/* Buscador de ventas */
+#busquedaVenta {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px;
+    margin-top: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+#busquedaVenta:focus {
+    outline: none;
+    border-color: #245b91;
+}
+
+
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.historial-ventas table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.historial-ventas th,
+.historial-ventas td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.historial-ventas th {
+    background-color: #17243a;
+    color: white;
+}
+
+.historial-ventas td {
+    color: #202938;
+}
+
+/* Botón para eliminar ventas */
+.historial-ventas button {
+    background-color: #b42318;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.historial-ventas button:hover {
+    background-color: #8f1d14;
+}
+
+/* Formulario de edición */
+.formulario-edicion {
+    background-color: white;
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 10px;
+    max-width: 600px;
+}
+
+.formulario-edicion h2 {
+    margin-top: 0;
+}
+
+#formularioEdicion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#formularioEdicion label {
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+#formularioEdicion input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+#formularioEdicion button {
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: #17243a;
+    color: white;
+}
+
+#formularioEdicion button:last-child {
+    background-color: #666;
+}
+
+/* Diferenciar los botones del historial */
+.historial-ventas td button:first-child {
+    background-color: #245b91;
+    margin-right: 5px;
+}
+
+.historial-ventas td button:last-child {
+    background-color: #b42318;
+}
+
+
+/* Panel principal: resumen financiero */
+.resumen {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.resumen article {
+    background-color: white;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #e2e7ef;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.resumen article h3 {
+    margin-top: 0;
+    color: #526078;
+    font-size: 16px;
+}
+
+.resumen article p {
+    font-size: 25px;
+    font-weight: bold;
+    color: #17243a;
+    margin-bottom: 0;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 768px) {
+    .resumen {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Formulario de ventas: diseño mejorado */
+
+.formulario-ventas {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 30px;
+    border: 1px solid #e2e7ef;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.titulo-formulario {
+    margin-bottom: 28px;
+}
+
+.titulo-formulario h2 {
+    margin: 0 0 8px;
+}
+
+.titulo-formulario p {
+    color: #64748b;
+    margin: 0;
+    font-size: 14px;
+}
+
+#formularioVenta {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.grupo-campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 20px;
+}
+
+.grupo-campos h3 {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e5e9f0;
+    color: #17243a;
+    font-size: 16px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.campo-completo {
+    grid-column: 1 / -1;
+}
+
+.campo label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #344256;
+}
+
+.campo input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+    background-color: #fff;
+    color: #202938;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo input:focus {
+    outline: none;
+    border-color: #245b91;
+    box-shadow: 0 0 0 3px rgba(36, 91, 145, 0.12);
+}
+
+#formularioVenta button {
+    padding: 14px;
+    background-color: #17243a;
+    border-radius: 7px;
+    font-weight: 600;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+#formularioVenta button:hover {
+    background-color: #263b5c;
+    transform: translateY(-1px);
+}
+
+/* Adaptación para tabletas y celulares */
+
+@media (max-width: 768px) {
+    .formulario-ventas {
+        padding: 20px;
+        margin: 20px auto;
+    }
+
+    .grupo-campos {
+        grid-template-columns: 1fr;
+    }
+
+    .grupo-campos h3,
+    .campo-completo {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .formulario-ventas {
+        padding: 16px;
+    }
+
+    .campo input {
+        padding: 12px;
+        font-size: 16px;
+    }
+}
+
+
+/* Language selector */
+.selector-idioma {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.selector-idioma label {
+    font-size: 14px;
+    color: white;
+}
+
+.selector-idioma select {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+}
